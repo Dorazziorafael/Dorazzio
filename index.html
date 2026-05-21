@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dorazzio Uniformes | Uniformes Personalizados Corporativos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dor-blue': '#1a3a6e',
+                        'dor-blue-dark': '#0f2749',
+                        'dor-blue-light': '#2a5298',
+                        'dor-yellow': '#f5c518',
+                        'dor-yellow-dark': '#d4a812',
+                        'dor-yellow-light': '#ffd84d',
+                        'dor-gray': '#f4f6f9',
+                        'dor-gray-dark': '#6b7280',
+                    },
+                    fontFamily: {
+                        'heading': ['Montserrat', 'sans-serif'],
+                        'body': ['Open Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { scroll-behavior: smooth; }
+        body { font-family: 'Open Sans', sans-serif; }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #0a1e3d 0%, #1a3a6e 40%, #14325a 100%);
+        }
+
+        .hero-pattern {
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(245, 197, 24, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(245, 197, 24, 0.07) 0%, transparent 40%),
+                radial-gradient(circle at 60% 80%, rgba(42, 82, 152, 0.3) 0%, transparent 50%);
+        }
+
+        .yellow-accent {
+            background: linear-gradient(135deg, #f5c518 0%, #ffd84d 100%);
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(245, 197, 24, 0.2);
+        }
+
+        .stripe-accent {
+            background: repeating-linear-gradient(
+                -45deg,
+                transparent,
+                transparent 10px,
+                rgba(245, 197, 24, 0.03) 10px,
+                rgba(245, 197, 24, 0.03) 20px
+            );
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #f5c518, #ffd84d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .nav-scrolled {
+            background: rgba(10, 30, 61, 0.97) !important;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .whatsapp-float {
+            animation: pulse-whatsapp 2s infinite;
+        }
+        @keyframes pulse-whatsapp {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+            50% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+        }
+
+        .counter-number {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .intersection-fade {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .intersection-fade.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .product-img-wrapper {
+            overflow: hidden;
+        }
+        .product-img-wrapper img {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover .product-img-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #0a1e3d 0%, #1a3a6e 50%, #0a1e3d 100%);
+        }
+
+        .section-blue {
+            background: linear-gradient(180deg, #0d2440 0%, #122e54 100%);
+        }
+
+        .section-blue-alt {
+            background: linear-gradient(180deg, #122e54 0%, #0d2440 100%);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(245, 197, 24, 0.3);
+        }
+
+        .diagonal-accent {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 85%);
+        }
+
+        .glow-yellow {
+            box-shadow: 0 0 40px rgba(245, 197, 24, 0.15), 0 0 80px rgba(245, 197, 24, 0.05);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0d2440; }
+        ::-webkit-scrollbar-thumb { background: #f5c518; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ffd84d; }
+
+        .toast {
+            animation: slideInRight 0.4s ease-out, fadeOut 0.4s ease-in 3s forwards;
+        }
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        .pattern-dots {
+            background-image: radial-gradient(rgba(245, 197, 24, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .border-glow {
+            border: 2px solid rgba(245, 197, 24, 0.2);
+        }
+
+        .border-glow:hover {
+            border-color: rgba(245, 197, 24, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-dor-blue-dark text-white overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 bg-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 yellow-accent rounded-lg flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                        <span class="text-dor-blue-dark font-heading font-black text-xl">D</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-heading font-bold text-white text-lg leading-tight tracking-wide">DORAZZIO</span>
+                        <span class="text-dor-yellow text-xs font-medium tracking-widest uppercase">Uniformes</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#sobre" class="text-white/80 hover:text-dor-yellow font-medium text-sm uppercase tracking-wider transition-colors duration-300">Sobre</a>
+                    <a href="#produtos" class="text-white/80 hover:text-dor-yellow font-medium text-sm uppercase tracking-wider transition-colors duration-300">Produtos</a>
+                    <a href="#servicos" class="text-white/80 hover:text-dor-yellow font-medium text-sm uppercase tracking-wider transition-colors duration-300">Serviços</a>
+                    <a href="#diferenciais" class="text-white/80 hover:text-dor-yellow font-medium text-sm uppercase tracking-wider transition-colors duration-300">Diferenciais</a>
+                    <a href="#contato" class="yellow-accent text-dor-blue-dark font-heading font-bold px-6 py-2.5 rounded-lg text-sm uppercase tracking-wider hover:shadow-lg hover:shadow-dor-yellow/30 transition-all duration-300 hover:scale-105">
+                        Orçamento
+                    </a>
+                </div>
+
+                <!-- Mobile Toggle -->
+                <button id="menuToggle" class="md:hidden text-white p-2 hover:bg-white/10 rounded-lg transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed inset-0 z-[60] bg-dor-blue-dark/98 backdrop-blur-xl">
+        <div class="flex flex-col h-full p-8">
+            <div class="flex items-center justify-between mb-12">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 yellow-accent rounded-lg flex items-center justify-center">
+                        <span class="text-dor-blue-dark font-heading font-black text-xl">D</span>
+                    </div>
+                    <span class="font-heading font-bold text-white text-lg">DORAZZIO</span>
+                </div>
+                <button id="menuClose" class="text-white p-2 hover:bg-white/10 rounded-lg transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div class="flex flex-col gap-6">
+                <a href="#sobre" class="mobile-link text-white text-2xl font-heading font-semibold hover:text-dor-yellow transition-colors">Sobre</a>
+                <a href="#produtos" class="mobile-link text-white text-2xl font-heading font-semibold hover:text-dor-yellow transition-colors">Produtos</a>
+                <a href="#servicos" class="mobile-link text-white text-2xl font-heading font-semibold hover:text-dor-yellow transition-colors">Serviços</a>
+                <a href="#diferenciais" class="mobile-link text-white text-2xl font-heading font-semibold hover:text-dor-yellow transition-colors">Diferenciais</a>
+                <a href="#contato" class="mobile-link yellow-accent text-dor-blue-dark font-heading font-bold text-center px-6 py-4 rounded-lg text-xl mt-4 hover:shadow-lg transition-all">Solicitar Orçamento</a>
+            </div>
+            <div class="mt-auto">
+                <div class="flex items-center gap-4 text-white/60 text-sm">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                    <span>(11) 99999-9999</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-gradient hero-pattern min-h-screen flex items-center relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full opacity-5">
+            <svg viewBox="0 0 500 500" class="w-full h-full">
+                <path d="M50,250 Q125,50 250,250 T450,250" fill="none" stroke="#f5c518" stroke-width="2"/>
+                <path d="M0,300 Q125,100 250,300 T500,300" fill="none" stroke="#f5c518" stroke-width="1.5"/>
+                <path d="M100,200 Q200,80 300,200 T500,200" fill="none" stroke="#f5c518" stroke-width="1"/>
+            </svg>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-24 pb-16">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-5 py-2 mb-8 border border-white/10">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-dor-yellow"></i>
+                        <span class="text-white/90 text-sm font-medium">Uniformes Corporativos Premium</span>
+                    </div>
+                    <h1 class="font-heading font-black text-4xl sm:text-5xl lg:text-6xl xl:text-7xl text-white leading-[1.1] mb-6">
+                        A imagem da sua <span class="text-gradient">empresa</span> começa com o <span class="text-gradient">uniforme</span>
+                    </h1>
+                    <p class="text-white/70 text-lg sm:text-xl mb-10 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+                        Uniformes personalizados em camiseta gola polo e camiseta malha PV antipilling. Estampa bordada ou silk com a qualidade Dorazzio.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#contato" class="yellow-accent text-dor-blue-dark font-heading font-bold px-8 py-4 rounded-xl text-lg hover:shadow-2xl hover:shadow-dor-yellow/30 transition-all duration-300 hover:scale-105 flex items-center justify-center gap-2">
+                            <i data-lucide="message-square" class="w-5 h-5"></i>
+                            Solicitar Orçamento
+                        </a>
+                        <a href="#produtos" class="border-2 border-white/30 text-white font-heading font-semibold px-8 py-4 rounded-xl text-lg hover:bg-white/10 hover:border-white/50 transition-all duration-300 flex items-center justify-center gap-2">
+                            <i data-lucide="shirt" class="w-5 h-5"></i>
+                            Ver Produtos
+                        </a>
+                    </div>
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-8 mt-14 pt-10 border-t border-white/10">
+                        <div class="text-center lg:text-left">
+                            <div class="text-3xl sm:text-4xl font-heading font-black text-dor-yellow " >Cliente</div>
+                            <div class="text-white/50 text-sm mt-1">é a prioridade</div>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <div class="text-3xl sm:text-4xl font-heading font-black text-dor-yellow counter-number" data-target="2">0</div>
+                            <div class="text-white/50 text-sm mt-1">Anos de Experiência</div>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <div class="text-3xl sm:text-4xl font-heading font-black text-dor-yellow counter-number" data-target="100">0</div>
+                            <div class="text-white/50 text-sm mt-1">% Satisfação</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative hidden lg:flex items-center justify-center">
+                    <div class="relative float-animation">
+                        <div class="w-[620px] h-[420px] rounded-3xl overflow-hidden shadow-2xl border-4 border-dor-yellow/20 rotate-3">
+                            <img src="imagens/camisas.png" alt="Uniformes Corporativos Dorazzio" class="w-full h-full object-cover">
+                        </div>
+                        
+                        <div class="absolute -top-4 -right-4 bg-dor-yellow text-dor-blue-dark px-5 py-3 rounded-xl shadow-lg font-heading font-bold text-sm">
+                            <i data-lucide="badge-check" class="w-4 h-4 inline mr-1"></i>
+                            PV Antipilling
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+            <span class="text-white/40 text-xs uppercase tracking-widest">Saiba mais</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-white/40"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="py-20 lg:py-28 section-blue stripe-accent pattern-dots relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-dor-yellow/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="intersection-fade">
+                    <div class="relative">
+                        <div class="rounded-2xl overflow-hidden shadow-2xl border-glow">
+                            <img src="imagens/Camisas1.png" alt="Sobre Dorazzio Uniformes" class="w-full h-[400px] object-cover">
+                        </div>
+                        <div class="absolute -bottom-6 -right-6 yellow-accent p-6 rounded-2xl shadow-xl glow-yellow">
+                            <div class="text-dor-blue-dark font-heading font-black text-4xl">Sempre</div>
+                            <div class="text-dor-blue-dark/80 text-sm font-medium">Buscando a melhor qualidade do mercado</div>
+                        </div>
+                        <div class="absolute -top-4 -left-4 glass-card p-4 rounded-xl shadow-lg">
+                            <i data-lucide="award" class="w-8 h-8 text-dor-yellow"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="intersection-fade">
+                    <span class="text-dor-yellow font-heading font-semibold text-sm uppercase tracking-widest">Sobre Nós</span>
+                    <h2 class="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-white mt-3 mb-6 leading-tight">
+                        Uniformes que <span class="text-gradient">transmitem</span> profissionalismo
+                    </h2>
+                    <p class="text-white/70 text-lg leading-relaxed mb-6">
+                        A <strong class="text-dor-yellow">Dorazzio Uniformes</strong> é especialista em uniformes personalizados corporativos e empresariais. Vestimos equipes com qualidade, estilo e conforto.
+                    </p>
+                    <p class="text-white/60 leading-relaxed mb-8">
+                        Trabalhamos exclusivamente com tecidos de alta qualidade como a <strong class="text-dor-yellow">malha PV antipilling</strong>, garantindo durabilidade e aparência impecável mesmo após inúmeras lavagens. Nossos processos de bordado e silk screen asseguram acabamento premium para a sua marca.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flex items-center gap-3 glass-card rounded-xl p-4 transition-all duration-300">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-dor-yellow flex-shrink-0"></i>
+                            <span class="text-sm font-medium text-white">Malha PV Antipilling</span>
+                        </div>
+                        <div class="flex items-center gap-3 glass-card rounded-xl p-4 transition-all duration-300">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-dor-yellow flex-shrink-0"></i>
+                            <span class="text-sm font-medium text-white">Bordado Premium</span>
+                        </div>
+                        <div class="flex items-center gap-3 glass-card rounded-xl p-4 transition-all duration-300">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-dor-yellow flex-shrink-0"></i>
+                            <span class="text-sm font-medium text-white">SilkScreen HD</span>
+                        </div>
+                        <div class="flex items-center gap-3 glass-card rounded-xl p-4 transition-all duration-300">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-dor-yellow flex-shrink-0"></i>
+                            <span class="text-sm font-medium text-white">Entrega Rápida</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="produtos" class="py-20 lg:py-28 section-blue-alt pattern-dots relative overflow-hidden">
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-dor-yellow/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center mb-16 intersection-fade">
+                <span class="text-dor-yellow font-heading font-semibold text-sm uppercase tracking-widest">Nossos Produtos</span>
+                <h2 class="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-white mt-3 mb-4">
+                    Uniformes sob medida para sua <span class="text-gradient">empresa</span>
+                </h2>
+                <p class="text-white/60 text-lg max-w-2xl mx-auto">
+                    Conheça nossas opções de uniformes confeccionados com os melhores tecidos e acabamentos do mercado.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 1: Polo -->
+                <div class="card-hover glass-card rounded-2xl overflow-hidden intersection-fade">
+                    <div class="product-img-wrapper h-64 relative">
+                        <img src="imagens/polobranca.png" alt="Camiseta Gola Polo" class="w-full h-full object-contain p-4">
+                        <div class="absolute top-4 right-4 yellow-accent text-dor-blue-dark text-xs font-heading font-bold px-3 py-1.5 rounded-lg shadow-md">
+                            MAIS VENDIDO
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="w-8 h-8 bg-dor-yellow/20 rounded-lg flex items-center justify-center">
+                                <i data-lucide="shirt" class="w-4 h-4 text-dor-yellow"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-xl text-white">Camiseta Gola Polo</h3>
+                        </div>
+                        <p class="text-white/60 text-sm leading-relaxed mb-4">
+                            A clássica camiseta polo corporativa em malha PV antipilling. Conforto e elegância para o dia a dia da sua equipe. Disponível em diversas cores.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="bg-dor-yellow/10 text-dor-yellow text-xs font-medium px-3 py-1 rounded-full border border-dor-yellow/20">PV Antipilling</span>
+                            <span class="bg-dor-yellow/10 text-dor-yellow text-xs font-medium px-3 py-1 rounded-full border border-dor-yellow/20">Bordado</span>
+                            <span class="bg-dor-yellow/10 text-dor-yellow text-xs font-medium px-3 py-1 rounded-full border border-dor-yellow/20">Silk</span>
+                        </div>
+                        <a href="#contato" class="flex items-center justify-center gap-2 w-full yellow-accent text-dor-blue-dark font-heading font-semibold py-3 rounded-xl transition-all duration-300 hover:shadow-lg hover:shadow-dor-yellow/20">
+                            <i data-lucide="message-square" class="w-4 h-4"></i>
+                            Solicitar Orçamento
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 2: Camiseta -->
+                <div class="card-hover glass-card rounded-2xl overflow-hidden intersection-fade">
+                    <div class="product-img-wrapper h-64 relative">
+                         <img src="imagens/Camisetabranca.png" alt="Camiseta Gola Polo" class="w-full h-full object-contain p-4">
+                        <div class="absolute top-4 right-4 bg-dor-blue-light text-white text-xs font-heading font-bold px-3 py-1.5 rounded-lg shadow-md">
+                          VERSÁTIL
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="w-8 h-8 bg-dor-yellow/20 rounded-lg flex items-center justify-center">
+                                <i data-lucide="tshirt" class="w-4 h-4 text-dor-yellow"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-xl text-white">Camiseta Malha PV</h3>
+                        </div>
+                        <p class="text-white/60 text-sm leading-relaxed mb-4">
+                            Camiseta em malha PV antipilling, ideal para ambientes de trabalho que exigem conforto e mobilidade. Perfeita para personalização.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="bg-dor-yellow/10 text-dor-yellow text-xs font-medium px-3 py-1 rounded-full border border-dor-yellow/20">PV Antipilling</span>
+                            <span class="bg-dor-yellow/10 text-dor-yellow text-xs font-medium px-3 py-1 rounded-full border border-dor-yellow/20">Estampa Silk</span>
+                            <span class="bg-dor-yellow/10 text-dor-yellow text-xs font-medium px-3 py-1 rounded-full border border-dor-yellow/20">Bordado</span>
+                        </div>
+                        <a href="#contato" class="flex items-center justify-center gap-2 w-full yellow-accent text-dor-blue-dark font-heading font-semibold py-3 rounded-xl transition-all duration-300 hover:shadow-lg hover:shadow-dor-yellow/20">
+                            <i data-lucide="message-square" class="w-4 h-4"></i>
+                            Solicitar Orçamento
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 3: Institutional -->
+                <div class="card-hover glass-card rounded-2xl overflow-hidden intersection-fade md:col-span-2 lg:col-span-1">
+                    <div class="product-img-wrapper h-64 relative">
+                        <img src="imagens/duaspeca.png" alt="Camiseta Gola Polo" class="w-full h-full object-contain p-4">
+                        <div class="absolute top-4 right-4 bg-dor-yellow text-dor-blue-dark text-xs font-heading font-bold px-3 py-1.5 rounded-lg shadow-md">
+                            INSTITUCIONAL
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="w-8 h-8 bg-dor-yellow/20 rounded-lg flex items-center justify-center">
+                                <i data-lucide="briefcase" class="w-4 h-4 text-dor-yellow"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-xl text-white">Linha Institucional</h3>
+                        </div>
+                        <p class="text-white/60 text-sm leading-relaxed mb-4">
+                            Conjuntos completos para equipes: polo + camiseta combinando. Ideal para padronizar a identidade visual da sua empresa com sofisticação.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="bg-dor-yellow/10 text-dor-yellow text-xs font-medium px-3 py-1 rounded-full border border-dor-yellow/20">Conjuntos</span>
+                            <span class="bg-dor-yellow/10 text-dor-yellow text-xs font-medium px-3 py-1 rounded-full border border-dor-yellow/20">Personalizado</span>
+                            <span class="bg-dor-yellow/10 text-dor-yellow text-xs font-medium px-3 py-1 rounded-full border border-dor-yellow/20">Premium</span>
+                        </div>
+                        <a href="#contato" class="flex items-center justify-center gap-2 w-full yellow-accent text-dor-blue-dark font-heading font-semibold py-3 rounded-xl transition-all duration-300 hover:shadow-lg hover:shadow-dor-yellow/20">
+                            <i data-lucide="message-square" class="w-4 h-4"></i>
+                            Solicitar Orçamento
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicos" class="py-20 lg:py-28 section-blue relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-72 h-72 bg-dor-yellow/5 rounded-full blur-3xl -translate-x-1/3"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center mb-16 intersection-fade">
+                <span class="text-dor-yellow font-heading font-semibold text-sm uppercase tracking-widest">Nossos Serviços</span>
+                <h2 class="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-white mt-3 mb-4">
+                    Personalização de <span class="text-gradient">alta qualidade</span>
+                </h2>
+                <p class="text-white/60 text-lg max-w-2xl mx-auto">
+                    Oferecemos as melhores técnicas de personalização para garantir que sua marca seja vista com protagonismo.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Service 1: Bordado -->
+                <div class="intersection-fade card-hover group relative bg-gradient-to-br from-dor-blue to-dor-blue-light rounded-3xl p-8 lg:p-10 overflow-hidden">
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-dor-yellow/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+                    <div class="absolute bottom-0 left-0 w-24 h-24 bg-dor-yellow/5 rounded-full translate-y-1/2 -translate-x-1/2"></div>
+                    <div class="relative">
+                        <div class="w-16 h-16 yellow-accent rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="pen-tool" class="w-8 h-8 text-dor-blue-dark"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl text-white mb-4">Bordado</h3>
+                        <p class="text-white/70 leading-relaxed mb-6">
+                            O bordado é a técnica de personalização mais sofisticada e durável. Com pontos precisos e fios de alta qualidade, sua logo ganha relevo, textura e umvisual premium que valoriza ainda mais a imagem da empresa.
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center gap-3 text-white/80">
+                                <i data-lucide="check" class="w-5 h-5 text-dor-yellow flex-shrink-0"></i>
+                                <span>Alta durabilidade e resistência</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-white/80">
+                                <i data-lucide="check" class="w-5 h-5 text-dor-yellow flex-shrink-0"></i>
+                                <span>Visual premium e profissional</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-white/80">
+                                <i data-lucide="check" class="w-5 h-5 text-dor-yellow flex-shrink-0"></i>
+                                <span>Ideal para logos e detalhes nobres</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-white/80">
+                                <i data-lucide="check" class="w-5 h-5 text-dor-yellow flex-shrink-0"></i>
+                                <span>Não desbota com lavagens</span>
+                            </li>
+                        </ul>
+                        <a href="#contato" class="inline-flex items-center gap-2 yellow-accent text-dor-blue-dark font-heading font-bold px-6 py-3 rounded-xl hover:shadow-lg hover:shadow-dor-yellow/30 transition-all duration-300">
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            Quero Bordado
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 2: Silk Screen -->
+                <div class="intersection-fade card-hover group relative bg-gradient-to-br from-dor-yellow-dark to-dor-yellow rounded-3xl p-8 lg:p-10 overflow-hidden">
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+                    <div class="absolute bottom-0 left-0 w-24 h-24 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/2"></div>
+                    <div class="relative">
+                        <div class="w-16 h-16 bg-dor-blue rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="palette" class="w-8 h-8 text-dor-yellow"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl text-dor-blue-dark mb-4">Silk Screen</h3>
+                        <p class="text-dor-blue-dark/70 leading-relaxed mb-6">
+                            O silk screen (serigrafia) é perfeito para produções com cores vibrantes e grande cobertura. Tem custo-benefício excelente para volumes maiores e oferece resultado intenso e marcante para sua marca.
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center gap-3 text-dor-blue-dark/80">
+                                <i data-lucide="check" class="w-5 h-5 text-dor-blue flex-shrink-0"></i>
+                                <span>Cores vibrantes e intensas</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-dor-blue-dark/80">
+                                <i data-lucide="check" class="w-5 h-5 text-dor-blue flex-shrink-0"></i>
+                                <span>Ótimo custo-benefício em volume</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-dor-blue-dark/80">
+                                <i data-lucide="check" class="w-5 h-5 text-dor-blue flex-shrink-0"></i>
+                                <span>Alta cobertura de área</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-dor-blue-dark/80">
+                                <i data-lucide="check" class="w-5 h-5 text-dor-blue flex-shrink-0"></i>
+                                <span>Resultado uniforme e preciso</span>
+                            </li>
+                        </ul>
+                        <a href="#contato" class="inline-flex items-center gap-2 bg-dor-blue text-white font-heading font-bold px-6 py-3 rounded-xl hover:bg-dor-blue-light hover:shadow-lg transition-all duration-300">
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            Quero Silk Screen
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Differentials Section -->
+    <section id="diferenciais" class="py-20 lg:py-28 section-blue-alt pattern-dots relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-dor-yellow/5 rounded-full blur-3xl translate-x-1/3 -translate-y-1/2"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center mb-16 intersection-fade">
+                <span class="text-dor-yellow font-heading font-semibold text-sm uppercase tracking-widest">Por que Escolher a Dorazzio</span>
+                <h2 class="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-white mt-3 mb-4">
+                    Nossos <span class="text-gradient">diferenciais</span>
+                </h2>
+                <p class="text-white/60 text-lg max-w-2xl mx-auto">
+                    Cada detalhe importa. Por isso a Dorazzio é referência em uniformes corporativos.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="intersection-fade card-hover glass-card rounded-2xl p-6 text-center">
+                    <div class="w-14 h-14 yellow-accent rounded-2xl flex items-center justify-center mx-auto mb-5">
+                        <i data-lucide="shield-check" class="w-7 h-7 text-dor-blue-dark"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-white text-lg mb-3">PV Antipilling</h3>
+                    <p class="text-white/50 text-sm leading-relaxed">Tecido que não forma bolinhas, mantendo a aparência nova por muito mais tempo.</p>
+                </div>
+
+                <div class="intersection-fade card-hover glass-card rounded-2xl p-6 text-center">
+                    <div class="w-14 h-14 yellow-accent rounded-2xl flex items-center justify-center mx-auto mb-5">
+                        <i data-lucide="ruler" class="w-7 h-7 text-dor-blue-dark"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-white text-lg mb-3">Tabela de Medidas</h3>
+                    <p class="text-white/50 text-sm leading-relaxed">Ampla variedade de tamanhos do P ao 5GGS para conforto perfeito de todos.</p>
+                </div>
+
+                <div class="intersection-fade card-hover glass-card rounded-2xl p-6 text-center">
+                    <div class="w-14 h-14 yellow-accent rounded-2xl flex items-center justify-center mx-auto mb-5">
+                        <i data-lucide="truck" class="w-7 h-7 text-dor-blue-dark"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-white text-lg mb-3">Entrega Rápida</h3>
+                    <p class="text-white/50 text-sm leading-relaxed">Prazos ágeis e cumpridos à risca. Seu uniforme pronto quando você precisa.</p>
+                </div>
+
+                <div class="intersection-fade card-hover glass-card rounded-2xl p-6 text-center">
+                    <div class="w-14 h-14 yellow-accent rounded-2xl flex items-center justify-center mx-auto mb-5">
+                        <i data-lucide="palette" class="w-7 h-7 text-dor-blue-dark"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-white text-lg mb-3">Cores Variadas</h3>
+                    <p class="text-white/50 text-sm leading-relaxed">Diversas opções de cores para combinar perfeitamente com a identidade da sua marca.</p>
+                </div>
+            </div>
+
+            <!-- Fabric Banner -->
+            <div class="intersection-fade mt-16 glass-card rounded-3xl p-8 lg:p-12 flex flex-col lg:flex-row items-center gap-8 overflow-hidden relative glow-yellow">
+                <div class="absolute top-0 right-0 w-80 h-80 bg-dor-yellow/5 rounded-full -translate-y-1/2 translate-x-1/3"></div>
+                <div class="w-20 h-20 yellow-accent rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                    <i data-lucide="sparkles" class="w-10 h-10 text-dor-blue-dark"></i>
+                </div>
+                <div class="flex-1 text-center lg:text-left">
+                    <h3 class="font-heading font-bold text-2xl text-white mb-3">O que é Malha PV Antipilling?</h3>
+                    <p class="text-white/60 leading-relaxed">
+                        PV significa <strong class="text-dor-yellow">Poliéster + Viscose</strong>, uma composição que une o melhor dos dois mundos: a resistência e estabilidade do poliéster com o toque macio e o caimento da viscose. O tratamento <strong class="text-dor-yellow">antipilling</strong> evita a formação de bolinhas no tecido, garantindo que o uniforme mantenha aspecto novo por muito mais tempo, mesmo após inúmeras lavagens.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-20 lg:py-28 section-blue relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 intersection-fade">
+                <span class="text-dor-yellow font-heading font-semibold text-sm uppercase tracking-widest">Como Funciona</span>
+                <h2 class="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-white mt-3 mb-4">
+                    Do orçamento à <span class="text-gradient">entrega</span>
+                </h2>
+                <p class="text-white/60 text-lg max-w-2xl mx-auto">
+                    Processo simples e transparente para você receber seus uniformes sem dor de cabeça.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="intersection-fade text-center relative">
+                    <div class="w-16 h-16 yellow-accent rounded-full flex items-center justify-center mx-auto mb-5 shadow-lg font-heading font-black text-dor-blue-dark text-2xl">1</div>
+                    <h3 class="font-heading font-bold text-white text-lg mb-2">Solicite o Orçamento</h3>
+                    <p class="text-white/50 text-sm leading-relaxed">Entre em contato conosco com sua necessidade, quantidade e preferências.</p>
+                    <div class="hidden lg:block absolute top-8 left-[60%] w-[80%] h-[2px] bg-gradient-to-r from-dor-yellow/40 to-transparent"></div>
+                </div>
+                <div class="intersection-fade text-center relative">
+                    <div class="w-16 h-16 yellow-accent rounded-full flex items-center justify-center mx-auto mb-5 shadow-lg font-heading font-black text-dor-blue-dark text-2xl">2</div>
+                    <h3 class="font-heading font-bold text-white text-lg mb-2">Aprovação da Arte</h3>
+                    <p class="text-white/50 text-sm leading-relaxed">Desenvolvemos a arte e enviamos para aprovação antes da produção.</p>
+                    <div class="hidden lg:block absolute top-8 left-[60%] w-[80%] h-[2px] bg-gradient-to-r from-dor-yellow/40 to-transparent"></div>
+                </div>
+                <div class="intersection-fade text-center relative">
+                    <div class="w-16 h-16 yellow-accent rounded-full flex items-center justify-center mx-auto mb-5 shadow-lg font-heading font-black text-dor-blue-dark text-2xl">3</div>
+                    <h3 class="font-heading font-bold text-white text-lg mb-2">Produção</h3>
+                    <p class="text-white/50 text-sm leading-relaxed">Com a arte aprovada, iniciamos a confecção com máximo cuidado e qualidade.</p>
+                    <div class="hidden lg:block absolute top-8 left-[60%] w-[80%] h-[2px] bg-gradient-to-r from-dor-yellow/40 to-transparent"></div>
+                </div>
+                <div class="intersection-fade text-center">
+                    <div class="w-16 h-16 yellow-accent rounded-full flex items-center justify-center mx-auto mb-5 shadow-lg font-heading font-black text-dor-blue-dark text-2xl">4</div>
+                    <h3 class="font-heading font-bold text-white text-lg mb-2">Entrega</h3>
+                    <p class="text-white/50 text-sm leading-relaxed">Uniformes prontos e entregues no prazo combinado, embalados com carinho.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section py-20 lg:py-28 relative overflow-hidden">
+        <div class="absolute inset-0 hero-pattern"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative intersection-fade">
+            <div class="inline-flex items-center gap-2 bg-dor-yellow/10 backdrop-blur-sm rounded-full px-5 py-2 mb-8 border border-dor-yellow/20">
+                <i data-lucide="zap" class="w-4 h-4 text-dor-yellow"></i>
+                <span class="text-dor-yellow text-sm font-medium">Orçamento sem compromisso</span>
+            </div>
+            <h2 class="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-white leading-tight mb-6">
+                Vista sua equipe com a <span class="text-gradient">qualidade Dorazzio</span>
+            </h2>
+            <p class="text-white/70 text-lg max-w-xl mx-auto mb-10">
+                Solicite seu orçamento agora e receba uma proposta personalizada para sua empresa. Atendemos todo o Brasil.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#contato" class="yellow-accent text-dor-blue-dark font-heading font-bold px-10 py-4 rounded-xl text-lg hover:shadow-2xl hover:shadow-dor-yellow/30 transition-all duration-300 hover:scale-105 inline-flex items-center justify-center gap-2">
+                    <i data-lucide="message-square" class="w-5 h-5"></i>
+                    Fazer Orçamento
+                </a>
+                <a href="https://wa.me/5511999999999" target="_blank" class="bg-green-500 hover:bg-green-600 text-white font-heading font-bold px-10 py-4 rounded-xl text-lg hover:shadow-2xl hover:shadow-green-500/30 transition-all duration-300 hover:scale-105 inline-flex items-center justify-center gap-2">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                    WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contato" class="py-20 lg:py-28 section-blue-alt relative overflow-hidden">
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-dor-yellow/5 rounded-full blur-3xl translate-x-1/3 translate-y-1/2"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="intersection-fade">
+                    <span class="text-dor-yellow font-heading font-semibold text-sm uppercase tracking-widest">Contato</span>
+                    <h2 class="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-white mt-3 mb-6 leading-tight">
+                        Solicite seu <span class="text-gradient">orçamento</span>
+                    </h2>
+                    <p class="text-white/60 text-lg leading-relaxed mb-10">
+                        Preencha o formulário e nossa equipe entrará em contato rapidamente com uma proposta personalizada para sua empresa.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 yellow-accent rounded-xl flex items-center justify-center flex-shrink-0 shadow-md">
+                                <i data-lucide="phone" class="w-5 h-5 text-dor-blue-dark"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-white">Telefone</h4>
+                                <p class="text-white/50">(11) 99999-9999</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 yellow-accent rounded-xl flex items-center justify-center flex-shrink-0 shadow-md">
+                                <i data-lucide="mail" class="w-5 h-5 text-dor-blue-dark"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-white">E-mail</h4>
+                                <p class="text-white/50">contato@dorazziouniformes.com.br</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 yellow-accent rounded-xl flex items-center justify-center flex-shrink-0 shadow-md">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-dor-blue-dark"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-white">Endereço</h4>
+                                <p class="text-white/50">Americana - SP, Brasil</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md">
+                                <i data-lucide="message-circle" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-white">WhatsApp</h4>
+                                <a href="https://wa.me/5511999999999" target="_blank" class="text-green-400 font-medium hover:text-green-300 hover:underline transition-colors">Clique aqui para falar conosco →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="intersection-fade">
+                    <form id="contactForm" class="glass-card rounded-3xl p-8 glow-yellow">
+                        <div class="space-y-5">
+                            <div>
+                                <label class="block text-white font-heading font-semibold text-sm mb-2">Nome / Empresa *</label>
+                                <input type="text" id="formName" required placeholder="Seu nome ou nome da empresa" class="w-full bg-white/10 border-2 border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-dor-yellow focus:ring-2 focus:ring-dor-yellow/20 transition-all duration-300">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-white font-heading font-semibold text-sm mb-2">Telefone *</label>
+                                    <input type="tel" id="formPhone" required placeholder="(11) 99999-9999" class="w-full bg-white/10 border-2 border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-dor-yellow focus:ring-2 focus:ring-dor-yellow/20 transition-all duration-300">
+                                </div>
+                                <div>
+                                    <label class="block text-white font-heading font-semibold text-sm mb-2">E-mail *</label>
+                                    <input type="email" id="formEmail" required placeholder="email@empresa.com" class="w-full bg-white/10 border-2 border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-dor-yellow focus:ring-2 focus:ring-dor-yellow/20 transition-all duration-300">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-white font-heading font-semibold text-sm mb-2">Tipo de Uniforme</label>
+                                <select id="formType" class="w-full bg-white/10 border-2 border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-dor-yellow focus:ring-2 focus:ring-dor-yellow/20 transition-all duration-300">
+                                    <option value="" class="bg-dor-blue-dark">Selecione uma opção</option>
+                                    <option value="polo" class="bg-dor-blue-dark">Camiseta Gola Polo</option>
+                                    <option value="camiseta" class="bg-dor-blue-dark">Camiseta Malha PV</option>
+                                    <option value="institucional" class="bg-dor-blue-dark">Linha Institucional</option>
+                                    <option value="ambos" class="bg-dor-blue-dark">Polo + Camiseta</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-white font-heading font-semibold text-sm mb-2">Tipo de Personalização</label>
+                                <div class="grid grid-cols-3 gap-3">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="personalization" value="bordado" class="peer sr-only">
+                                        <div class="peer-checked:border-dor-yellow peer-checked:bg-dor-yellow/10 border-2 border-white/10 rounded-xl p-3 text-center transition-all duration-300 hover:border-dor-yellow/50">
+                                            <i data-lucide="pen-tool" class="w-5 h-5 mx-auto mb-1 text-dor-yellow"></i>
+                                            <span class="text-xs font-medium text-white/70">Bordado</span>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="personalization" value="silk" class="peer sr-only">
+                                        <div class="peer-checked:border-dor-yellow peer-checked:bg-dor-yellow/10 border-2 border-white/10 rounded-xl p-3 text-center transition-all duration-300 hover:border-dor-yellow/50">
+                                            <i data-lucide="palette" class="w-5 h-5 mx-auto mb-1 text-dor-yellow"></i>
+                                            <span class="text-xs font-medium text-white/70">Silk Screen</span>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="personalization" value="ambos" class="peer sr-only">
+                                        <div class="peer-checked:border-dor-yellow peer-checked:bg-dor-yellow/10 border-2 border-white/10 rounded-xl p-3 text-center transition-all duration-300 hover:border-dor-yellow/50">
+                                            <i data-lucide="layers" class="w-5 h-5 mx-auto mb-1 text-dor-yellow"></i>
+                                            <span class="text-xs font-medium text-white/70">Ambos</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-white font-heading font-semibold text-sm mb-2">Quantidade Estimada</label>
+                                <input type="number" id="formQty" placeholder="Ex: 50 unidades" class="w-full bg-white/10 border-2 border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-dor-yellow focus:ring-2 focus:ring-dor-yellow/20 transition-all duration-300">
+                            </div>
+                            <div>
+                                <label class="block text-white font-heading font-semibold text-sm mb-2">Mensagem</label>
+                                <textarea id="formMsg" rows="3" placeholder="Descreva melhor sua necessidade..." class="w-full bg-white/10 border-2 border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-dor-yellow focus:ring-2 focus:ring-dor-yellow/20 transition-all duration-300 resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full yellow-accent text-dor-blue-dark font-heading font-bold py-4 rounded-xl text-lg hover:shadow-2xl hover:shadow-dor-yellow/30 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2">
+                                <i data-lucide="send" class="w-5 h-5"></i>
+                                Enviar Solicitação
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dor-blue-dark py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 yellow-accent rounded-lg flex items-center justify-center shadow-lg">
+                            <span class="text-dor-blue-dark font-heading font-black text-xl">D</span>
+                        </div>
+                        <div>
+                            <span class="font-heading font-bold text-white text-lg block leading-tight">DORAZZIO</span>
+                            <span class="text-dor-yellow text-xs font-medium tracking-widest uppercase">Uniformes</span>
+                        </div>
+                    </div>
+                    <p class="text-white/50 text-sm leading-relaxed">
+                        Uniformes corporativos personalizados com qualidade, estilo e sofisticação. Vestindo equipes com o melhor que há.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-heading font-bold text-white mb-5 text-lg">Navegação</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#sobre" class="text-white/50 hover:text-dor-yellow transition-colors text-sm">Sobre Nós</a></li>
+                        <li><a href="#produtos" class="text-white/50 hover:text-dor-yellow transition-colors text-sm">Produtos</a></li>
+                        <li><a href="#servicos" class="text-white/50 hover:text-dor-yellow transition-colors text-sm">Serviços</a></li>
+                        <li><a href="#diferenciais" class="text-white/50 hover:text-dor-yellow transition-colors text-sm">Diferenciais</a></li>
+                        <li><a href="#contato" class="text-white/50 hover:text-dor-yellow transition-colors text-sm">Contato</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-heading font-bold text-white mb-5 text-lg">Produtos</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#produtos" class="text-white/50 hover:text-dor-yellow transition-colors text-sm">Gola Polo</a></li>
+                        <li><a href="#produtos" class="text-white/50 hover:text-dor-yellow transition-colors text-sm">Camiseta PV</a></li>
+                        <li><a href="#produtos" class="text-white/50 hover:text-dor-yellow transition-colors text-sm">Linha Institucional</a></li>
+                        <li><a href="#servicos" class="text-white/50 hover:text-dor-yellow transition-colors text-sm">Bordado</a></li>
+                        <li><a href="#servicos" class="text-white/50 hover:text-dor-yellow transition-colors text-sm">Silk Screen</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-heading font-bold text-white mb-5 text-lg">Contato</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-2 text-white/50 text-sm">
+                            <i data-lucide="phone" class="w-4 h-4 text-dor-yellow"></i>
+                            (19) 98997-5189
+                        </li>
+                        <li class="flex items-center gap-2 text-white/50 text-sm">
+                            <i data-lucide="mail" class="w-4 h-4 text-dor-yellow"></i>
+                            contato@dorazziouniformes.com.br
+                        </li>
+                        <li class="flex items-center gap-2 text-white/50 text-sm">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-dor-yellow"></i>
+                            Americana - SP
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-white/40 text-sm">&copy; 2025 Dorazzio Uniformes. Todos os direitos reservados.</p>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="w-10 h-10 bg-white/5 hover:bg-dor-yellow/20 rounded-lg flex items-center justify-center transition-colors duration-300">
+                        <i data-lucide="instagram" class="w-5 h-5 text-white/60 hover:text-dor-yellow"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white/5 hover:bg-dor-yellow/20 rounded-lg flex items-center justify-center transition-colors duration-300">
+                        <i data-lucide="facebook" class="w-5 h-5 text-white/60 hover:text-dor-yellow"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white/5 hover:bg-dor-yellow/20 rounded-lg flex items-center justify-center transition-colors duration-300">
+                        <i data-lucide="linkedin" class="w-5 h-5 text-white/60 hover:text-dor-yellow"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/5511999999999" target="_blank" class="whatsapp-float fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 hover:bg-green-600 rounded-full flex items-center justify-center shadow-xl transition-transform duration-300 hover:scale-110">
+        <i data-lucide="message-circle" class="w-7 h-7 text-white"></i>
+    </a>
+
+    <!-- Toast container -->
+    <div id="toastContainer" class="fixed top-24 right-6 z-[70] space-y-3"></div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // ===== NAVBAR SCROLL =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        // ===== MOBILE MENU =====
+        const menuToggle = document.getElementById('menuToggle');
+        const menuClose = document.getElementById('menuClose');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+
+        menuClose.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            document.body.style.overflow = '';
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // ===== INTERSECTION OBSERVER =====
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.intersection-fade').forEach(el => observer.observe(el));
+
+        // ===== COUNTER ANIMATION =====
+        const counters = document.querySelectorAll('.counter-number');
+        let counterStarted = false;
+
+        function animateCounters() {
+            counters.forEach(counter => {
+                const target = parseInt(counter.dataset.target);
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+
+                const updateCounter = () => {
+                    current += step;
+                    if (current < target) {
+                        counter.textContent = Math.ceil(current) + (counter.dataset.target === '100' ? '%' : '+');
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target + (counter.dataset.target === '100' ? '%' : '+');
+                    }
+                };
+                updateCounter();
+            });
+        }
+
+        const heroObserver = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting && !counterStarted) {
+                counterStarted = true;
+                animateCounters();
+            }
+        }, { threshold: 0.3 });
+
+        const heroSection = document.getElementById('hero');
+        if (heroSection) heroObserver.observe(heroSection);
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    const offset = 80;
+                    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ===== PHONE MASK =====
+        const phoneInput = document.getElementById('formPhone');
+        if (phoneInput) {
+            phoneInput.addEventListener('input', (e) => {
+                let v = e.target.value.replace(/\D/g, '');
+                if (v.length > 11) v = v.slice(0, 11);
+                if (v.length > 6) {
+                    v = `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
+                } else if (v.length > 2) {
+                    v = `(${v.slice(0,2)}) ${v.slice(2)}`;
+                } else if (v.length > 0) {
+                    v = `(${v}`;
+                }
+                e.target.value = v;
+            });
+        }
+
+        // ===== TOAST NOTIFICATION =====
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-green-500' : 'bg-red-500';
+            const icon = type === 'success' ? 'check-circle-2' : 'alert-circle';
+            toast.className = `toast ${bgColor} text-white px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3 min-w-[300px]`;
+            toast.innerHTML = `<i data-lucide="${icon}" class="w-5 h-5 flex-shrink-0"></i><span class="font-medium text-sm">${message}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+            setTimeout(() => {
+                if (toast.parentNode) toast.parentNode.removeChild(toast);
+            }, 3500);
+        }
+
+        // ===== FORM SUBMISSION =====
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById('formName').value.trim();
+                const phone = document.getElementById('formPhone').value.trim();
+                const email = document.getElementById('formEmail').value.trim();
+
+                if (!name || !phone || !email) {
+                    showToast('Por favor, preencha todos os campos obrigatórios.', 'error');
+                    return;
+                }
+
+                // Simulating form submission
+                const submitBtn = contactForm.querySelector('button[type="submit"]');
+                const originalContent = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<svg class="animate-spin w-5 h-5" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.071 5.862 2.878 7.962L6 17.291z"></path></svg> Enviando...';
+                submitBtn.disabled = true;
+
+                setTimeout(() => {
+                    showToast('Solicitação enviada com sucesso! Entraremos em contato em breve. 🎉');
+                    contactForm.reset();
+                    submitBtn.innerHTML = originalContent;
+                    submitBtn.disabled = false;
+                    lucide.createIcons();
+                }, 1500);
+            });
+        }
+    </script>
+</body>
+</html>
